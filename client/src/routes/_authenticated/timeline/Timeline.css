@@ -1,0 +1,103 @@
+.timelineContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+}
+
+.timelineContainer::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--text);
+    z-index: 0;
+}
+
+.timelineMessage {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: var(--text);
+    text-align: center;
+    width: 1000px;
+}
+
+.logout-button {
+    background-color: transparent;
+    border: none;
+    color: var(--mauve);
+    text-decoration: underline;
+}
+
+.logout-button:hover {
+    cursor: pointer;
+    color: var(--lavendar);
+}
+.heartbeatLoading {
+    font-size: 3rem;
+    display: inline-block;
+    animation: heartbeat 1.2s ease-in-out infinite;
+    justify-content: center;
+    width: 100%;
+}
+
+.trailingMessage {
+    display: flex;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: var(--text);
+    text-align: center;
+    width: 100%;
+    margin-top: 1rem;
+    justify-content: center;
+}
+.trailingMessage p {
+    width: 1000px;
+}
+ .container {
+        margin-bottom: 104px;
+    }
+@media (max-width: 1060px) {
+    .timelineContainer {
+        padding-left: 2%;
+    }
+    .timelineContainer::before {
+        content: "";
+        position: absolute;
+        left: 2%;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: var(--text);
+        z-index: 0;
+    }
+
+    .timelineMessage,
+    .trailingMessage p {
+        width: 90%;
+    }
+
+}
+
+@keyframes heartbeat {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    14% {
+        transform: scale(1.3);
+    }
+    28% {
+        transform: scale(1);
+    }
+    42% {
+        transform: scale(1.3);
+    }
+    70% {
+        transform: scale(1);
+    }
+}
