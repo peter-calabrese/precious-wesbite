@@ -1,13 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import "./fileupload.css";
-import { apiClient } from "../../../lib/api";
 import { heicTo } from "heic-to";
 import ExifReader from "exifreader";
 
-export const Route = createFileRoute("/_authenticated/fileupload/")({
-  component: RouteComponent,
-});
+
 
 interface FileEntry {
   id: string;
