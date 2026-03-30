@@ -20,7 +20,7 @@ export class ImagesController {
     }
   }
 
-  async getAllObjects(req: Request, res: Response) {
+  async getAllObjects(_: Request, res: Response) {
     try {
       const command = new ListObjectsCommand({ Bucket: this.R2_BUCKET_NAME });
       const data = await this.s3Client.send(command);

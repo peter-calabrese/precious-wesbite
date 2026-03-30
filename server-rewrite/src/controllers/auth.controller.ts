@@ -24,7 +24,7 @@ export class AuthController {
       next(err);
     }
   }
-  async logout(req: Request, res: Response) {
+  async logout(_: Request, res: Response) {
     res.clearCookie("session", {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",

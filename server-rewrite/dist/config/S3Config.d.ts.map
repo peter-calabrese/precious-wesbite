@@ -1,0 +1,1 @@
+{"version":3,"file":"S3Config.d.ts","sourceRoot":"","sources":["../../src/config/S3Config.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,QAAQ,EAAE,MAAM,oBAAoB,CAAC;AAC9C,qBAAa,QAAQ;IACnB,OAAO,CAAC,aAAa,CAA6B;IAClD,OAAO,CAAC,gBAAgB,CAAgC;IACxD,OAAO,CAAC,oBAAoB,CAAoC;IAEhE,QAAQ;CAUT"}
