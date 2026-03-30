@@ -2,12 +2,14 @@
 import { createFileRoute, useNavigate, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
 import styles from "./login.module.css";
+import { useAuth } from "../../contexts/AuthContext";
 
 export const Route = createFileRoute("/Login/")({
   component: Login,
 });
 
 function Login() {
+  const {refresh} = useAuth()
   const navigate = useNavigate();
   const router = useRouter();
   const [password, setPassword] = useState("");
@@ -22,6 +24,7 @@ function Login() {
     });
 
     if (res.ok) {
+      refresh()
       await router.invalidate();
       navigate({ to: "/", replace: true });
     }
