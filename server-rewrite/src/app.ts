@@ -10,7 +10,7 @@ const app: Express = express()
 app.use(cookieParser());
 app.use(
   cors({
-    origin: "https://loveyouprecious.com",
+    origin: ["https://loveyouprecious.com","http://localhost:5173"],
     credentials: true,
   }),
 );

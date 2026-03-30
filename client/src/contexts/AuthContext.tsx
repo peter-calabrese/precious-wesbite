@@ -3,7 +3,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 interface AuthContextType {
   session: boolean | null;
   loading: boolean;
-  // refresh: () => void;
+  refresh: () => Promise<void>;
   logout: () => Promise<void>;
 }
 
@@ -13,23 +13,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [session, setSession] = useState<boolean | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
 
-  useEffect(() => {
-    const checkSession = async (): Promise<void> => {
-      try {
-        const res = await fetch(
-          `${import.meta.env.VITE_API_URL}/api/auth/session`,
-          {
-            credentials: "include",
-          },
-        );
-        setSession(res.ok ? true : null);
-      } catch {
-        setSession(null);
-      } finally {
-        setLoading(false);
-      }
-    };
+  const checkSession = async (): Promise<void> => {
+    try {
+      const res = await fetch(
+        `${import.meta.env.VITE_API_URL}/api/auth/session`,
+        {
+          credentials: "include",
+        },
+      );
+      setSession(res.ok ? true : null);
+    } catch {
+      setSession(null);
+    } finally {
+      setLoading(false);
+    }
+  };
 
+  useEffect(() => {
     checkSession();
   }, []);
 
@@ -43,7 +43,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <AuthContext.Provider
-      value={{ session, loading, logout }}
+      value={{ session, loading, logout, refresh: checkSession }}
     >
       {children}
     </AuthContext.Provider>

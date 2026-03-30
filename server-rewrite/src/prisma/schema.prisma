@@ -14,9 +14,9 @@ datasource db {
 
 model Photo {
   id         BigInt    @id @default(autoincrement())
-  imageTaken DateTime?
-  imageUrl   String?
-  createdAt  DateTime  @default(now())
+  imageTaken DateTime? @map("image_taken")
+  imageUrl   String?   @map("image_url")
+  createdAt  DateTime  @default(now()) @map("created_at")
 
   metadata   Metadata?
 
@@ -27,7 +27,7 @@ model Metadata {
   id          BigInt   @id @default(autoincrement())
   title       String?
   description String?
-  createdAt   DateTime @default(now())
+  createdAt   DateTime @default(now()) @map("created_at")
   photoId     BigInt   @unique @map("photo_id")
 
   image       Photo    @relation(fields: [photoId], references: [id])

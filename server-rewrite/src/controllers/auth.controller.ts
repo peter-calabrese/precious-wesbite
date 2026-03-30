@@ -6,17 +6,15 @@ export class AuthController {
   constructor(private authService: AuthService) {}
 
   async login(req: Request, res: Response, next: NextFunction) {
-    console.log(req.body);
     const { password } = req.body;
     if (!password) return res.status(400).json({ error: "Password Required!" });
     try {
       const valid = await this.authService.login(password);
-      console.log(valid);
       if (!valid) throw new AppError("Invalid password", 401);
       res.cookie("session", process.env.SESSION_TOKEN!, {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
-        sameSite: "lax",
+        sameSite: "none",
         maxAge: 1000 * 60 * 60 * 24 * 7,
       });
       res.status(200).json({ message: "logged in" });
@@ -28,7 +26,7 @@ export class AuthController {
     res.clearCookie("session", {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
+      sameSite: "none",
     });
     res.sendStatus(200);
   }
