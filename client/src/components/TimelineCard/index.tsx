@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import styles from "./timelinecard.module.css";
-import { apiClient } from "../../lib/api";
 
 interface Event {
   title: string;
@@ -20,9 +19,12 @@ export default function TimelineCard({
   const [imageUrl, setImageUrl] = useState(undefined);
 
   useEffect(() => {
-    apiClient(`images/presigned-url/${image}`).then((res) =>
-      res.json().then((data) => setImageUrl(data.url)),
-    );
+   const setImage = async()=>{
+     fetch(`${import.meta.env.VITE_API_URL}/api/images/presigned-url/${image}`, {
+       credentials: "include",
+     }).then((res) => res.json().then((data) => setImageUrl(data)));
+   }
+   setImage()
   }, [image]);
 
   return (

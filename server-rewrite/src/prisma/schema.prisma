@@ -1,0 +1,36 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "./generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Photo {
+  id         BigInt    @id @default(autoincrement())
+  imageTaken DateTime?
+  imageUrl   String?
+  createdAt  DateTime  @default(now())
+
+  metadata   Metadata?
+
+  @@map("photos")
+}
+
+model Metadata {
+  id          BigInt   @id @default(autoincrement())
+  title       String?
+  description String?
+  createdAt   DateTime @default(now())
+  photoId     BigInt   @unique @map("photo_id")
+
+  image       Photo    @relation(fields: [photoId], references: [id])
+
+  @@map("metadata")
+}

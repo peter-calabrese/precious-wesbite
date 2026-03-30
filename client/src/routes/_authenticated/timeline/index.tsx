@@ -1,11 +1,10 @@
 import "./Timeline.css";
 import TimelineCard from "../../../components/TimelineCard";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { apiClient } from "../../../lib/api";
 import { AudioPlayer } from "../../../components/AudioPlayer";
 import audio from "../../../assets/our_song.mp3";
-import { useAuth } from "../../../contexts/AuthContext";
 
 export const Route = createFileRoute("/_authenticated/timeline/")({
   component: Timeline,
@@ -23,13 +22,13 @@ interface Metadata {
 
 function Timeline() {
   const [data, setData] = useState<Metadata[]>([]);
-  const { signOut } = useAuth();
+  const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(false);
   useEffect(() => {
     const fetchImages = async () => {
       setIsLoading(true);
       try {
-        const response = await apiClient("images");
+        const response = await apiClient("/api/images", {credentials:'include'});
         setData(await response.json());
       } catch (error) {
         console.error("Error fetching images:", error);
@@ -39,7 +38,13 @@ function Timeline() {
     };
     fetchImages();
   }, []);
-
+const signOut = async() =>{
+const res = await apiClient("/api/auth/logout", { credentials: "include",method:"post" });
+ if (res.ok) {
+  //  await router.invalidate();
+   navigate({ to: "/Login", replace: true });
+ }
+}
   return (
     <div className="container">
       <button

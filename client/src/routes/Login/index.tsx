@@ -1,44 +1,36 @@
 // src/routes/login.tsx
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { supabase } from "../../lib/supabase";
-import { useEffect, useState } from "react";
-import styles from './login.module.css'
-import { useAuth } from "../../contexts/AuthContext";
+import { createFileRoute, useNavigate, useRouter } from "@tanstack/react-router";
+import { useState } from "react";
+import styles from "./login.module.css";
+
 export const Route = createFileRoute("/Login/")({
   component: Login,
 });
 
 function Login() {
   const navigate = useNavigate();
-  const [email, setEmail] = useState("");
+  const router = useRouter();
   const [password, setPassword] = useState("");
-  const { session } = useAuth();
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    const res = await fetch(`${import.meta.env.VITE_API_URL}/api/auth/login`, {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password }),
+    });
 
-    if (error) {
-      console.error(error)
+    if (res.ok) {
+      await router.invalidate();
+      navigate({ to: "/", replace: true });
     }
   };
-
-  useEffect(() => {
-    if (session) {
-      navigate({ to: "/timeline" });
-    }
-  }, [session, navigate]);
 
   return (
     <div className={styles.wrapper}>
       <h2>Sign In</h2>
       <form className={styles.container} onSubmit={handleLogin}>
-        <input
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="Email"
-        />
         <input
           type="password"
           value={password}
