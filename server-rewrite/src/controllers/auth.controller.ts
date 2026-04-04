@@ -11,12 +11,12 @@ export class AuthController {
     try {
       const valid = await this.authService.login(password);
       if (!valid) throw new AppError("Invalid password", 401);
-      res.cookie("session", process.env.SESSION_TOKEN!, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "none",
-        maxAge: 1000 * 60 * 60 * 24 * 7,
-      });
+     res.cookie("session", process.env.SESSION_TOKEN!, {
+       httpOnly: true,
+       secure: true,
+       sameSite: "lax",
+       maxAge: 1000 * 60 * 60 * 24 * 7,
+     });
       res.status(200).json({ message: "logged in" });
     } catch (err) {
       next(err);
@@ -26,7 +26,7 @@ export class AuthController {
     res.clearCookie("session", {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      sameSite: "none",
+      sameSite: "lax",
     });
     res.sendStatus(200);
   }

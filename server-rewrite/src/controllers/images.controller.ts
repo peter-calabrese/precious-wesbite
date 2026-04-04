@@ -9,6 +9,7 @@ export class ImagesController {
   private s3Client = new S3Config().S3Client();
   private R2_BUCKET_NAME = "anni";
 
+
   async getImageData(_: Request, res: Response) {
     try {
       const imageData = await this.imageService.getAllImageData();
